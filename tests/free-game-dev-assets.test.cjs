@@ -26,6 +26,33 @@ const request = (id, method, params) => ({ jsonrpc: '2.0', id, method, params })
 const call = (id, name, args = {}) => request(id, 'tools/call', { name, arguments: args });
 const textResult = response => JSON.parse(response.result.content[0].text);
 
+test('ElevenLabs is a freemium tool with optional hosted MCP guidance, not free commercial audio', () => {
+  const replies = rpc([
+    call(1, 'search_assets', { query: 'ElevenLabs', category: 'tools' }),
+    call(2, 'search_assets', { query: 'ElevenLabs', commercial: true }),
+    call(3, 'search_assets', { query: 'ElevenLabs', no_attribution: true }),
+    call(4, 'get_asset', { id: 'elevenlabs-audio-generation' }),
+    call(5, 'check_license', { id: 'elevenlabs-audio-generation' }),
+    call(6, 'search_assets', { query: 'AI配音' }),
+  ]);
+  assert.deepEqual(textResult(replies[0]).map(x => x.id), ['elevenlabs-audio-generation']);
+  assert.deepEqual(textResult(replies[1]), []);
+  assert.deepEqual(textResult(replies[2]), []);
+  const entry = textResult(replies[3]);
+  assert.equal(entry.commercial, false); assert.equal(entry.attribution_required, true);
+  assert.equal(entry.page, 'https://elevenlabs.io/');
+  assert.equal(entry.pricing_url, 'https://elevenlabs.io/pricing');
+  assert.equal(entry.mcp.server_url, 'https://api.elevenlabs.io/v1/mcp');
+  assert.equal(entry.mcp.authentication, 'OAuth'); assert.equal(entry.mcp.optional, true);
+  assert.match(entry.usage_notes, /另行配置.*OAuth.*消耗额度/);
+  const screened = textResult(replies[4]);
+  assert.equal(screened.ok, false);
+  assert.ok(screened.problems.includes('not for commercial use'));
+  assert.equal(screened.asset.mcp.authentication, 'OAuth');
+  assert.ok(screened.owes.some(x => /elevenlabs\.io/.test(x)));
+  assert.ok(textResult(replies[5]).some(x => x.id === entry.id));
+});
+
 test('Vinish VFX and sound libraries are searchable commercially but always require attribution', () => {
   const replies = rpc([
     call(1, 'search_assets', { query: 'vinish', category: 'shaders-vfx', commercial: true, format: 'png' }),

@@ -29,7 +29,7 @@ Example requests:
 
 Queries use only `data/catalog.json` and `data/additional-sources.json`, regardless of the working directory or `FGDA_DATA`. There is no automatic network fetch or update. No asset files are downloaded or installed. Search terms should follow the upstream catalog's vocabulary, usually English. `list_stacks` returns links, not downloaded asset bundles.
 
-The Release snapshot contains 420 entries; two locally maintained Vinish.Dev library entries bring the searchable total to 422. The Release predates the stacks export. The missing stack index is supplemented from nine unmodified stack definitions at the pinned code revision, using upstream's parser. MCP and CLI share this loader. These newer stack pages may refer to entries not present in the older release; follow their source links rather than assuming every stack pick is searchable locally.
+The Release snapshot contains 420 entries; three locally maintained source/tool entries bring the searchable total to 423. The Release predates the stacks export. The missing stack index is supplemented from nine unmodified stack definitions at the pinned code revision, using upstream's parser. MCP and CLI share this loader. These newer stack pages may refer to entries not present in the older release; follow their source links rather than assuming every stack pick is searchable locally.
 
 The snapshot is dated **v2026.11.01**, not a live index. A positive `check_license` result is preliminary screening, not approval for the latest download. In particular, commercial searches may return per-file terms (`commercial: "varies"`), and no-credit results may still require license/copyright notices. Follow `url` to the creator and check the specific free tier, asset version, engine restrictions, attribution and redistribution terms. The canonical skill explains how to handle missing license links and unknown/review-needed entries.
 
@@ -74,5 +74,12 @@ Local integration code is MIT; see `LICENSE`. The bundled upstream engine and ca
 | --- | --- | --- | --- |
 | [Vinish.Dev Free VFX](https://vinish.dev/free-vfx) | Visual effects / PNG alpha sprite sheets and JSON presets | CC BY 4.0; commercial use with attribution | 2026-12-01 |
 | [Vinish.Dev Free Sound Effects](https://vinish.dev/free-sound-effects) | Sound effects / WAV, OGG, MP3 | CC BY 4.0; commercial use with attribution | 2026-12-01 |
+| [ElevenLabs](https://elevenlabs.io/) | AI audio generation tool / MP3 | Free tier: non-commercial with publication attribution; paid plans have separate terms | 2026-12-01 |
 
-These are library discovery links, not bundled downloads or an index of every individual effect. They remain excluded from no-attribution searches. Record the creator, original source URL, CC BY 4.0 license link and any modifications in the credits when incorporating selected files.
+These are discovery links, not bundled downloads or an index of every individual effect. Vinish libraries require attribution; ElevenLabs is a freemium generator, not a free commercial asset library. They remain excluded from no-attribution searches. For Vinish files, record the creator, original source URL, CC BY 4.0 license link and any modifications in the credits. For ElevenLabs output, follow its separate publication rules below.
+
+### ElevenLabs integration (optional)
+
+When ElevenLabs is returned by search/get/license screening, its metadata includes usage notes, current pricing and official MCP setup links. The free tier has limited credits, lacks a commercial license and has publication attribution requirements. Qualifying paid plans permit commercial use subject to product, Beta and other applicable terms. Consult [current publication rules](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) before shipping.
+
+For assistant-driven creation, configure the [official hosted MCP](https://elevenlabs.io/mcp) separately: endpoint `https://api.elevenlabs.io/v1/mcp`, with OAuth account authorization. The former local MCP project is archived/deprecated; do not use its old API-key installation guide as the recommended setup. Free Game Dev Assets only supplies discovery/setup information; it does not register the remote server, connect an account, store credentials or make generation calls. Generation can consume credits or incur charges.

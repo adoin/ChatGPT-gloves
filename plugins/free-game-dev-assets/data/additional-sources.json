@@ -2,6 +2,45 @@
   "verified": "2026-12-01",
   "entries": [
     {
+      "id": "elevenlabs-audio-generation",
+      "name": "ElevenLabs AI Audio Generation (Free Tier)",
+      "publisher": "ElevenLabs",
+      "url": "https://elevenlabs.io/",
+      "license_url": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+      "category": "tools",
+      "subcategories": ["audio-generation", "text-to-speech", "sound-effects"],
+      "license": "custom",
+      "licenseFamily": "custom",
+      "commercial": false,
+      "attribution_required": true,
+      "attribution_string": "For published Free-plan outputs, include elevenlabs.io or 11.ai in the title. Free Eleven Music outputs require Eleven Music attribution. Check current service-specific terms; paid-plan rules differ.",
+      "attributionClass": "required",
+      "licenseRank": 3,
+      "formats": ["MP3"],
+      "tags": ["freemium", "ai", "audio", "voice", "text-to-speech", "tts", "narration", "dialogue", "sound-effects", "sfx", "mcp", "声音生成", "语音生成", "AI配音", "音效生成", "免费额度", "语音合成"],
+      "added": "2026-12-01",
+      "verified": "2026-12-01",
+      "status": "active",
+      "path": "data/additional-sources.json#elevenlabs-audio-generation",
+      "page": "https://elevenlabs.io/",
+      "summary": "AI voice, speech and sound-effect generation service with limited free credits and paid plans. The Free tier is non-commercial and publication requires attribution. Commercial use generally requires a qualifying paid plan and applicable product terms. AI声音生成、语音合成、游戏角色配音和音效生成；有免费额度，不是完全免费。",
+      "limits": "This entry describes the Free tier, not a free commercial license. Credits and supported capabilities depend on plan/model; generation may consume quota or incur charges. Paid-plan commercial permissions have exceptions, including Beta Services and product-specific terms.",
+      "pricing_url": "https://elevenlabs.io/pricing",
+      "usage_notes": "如需通过 AI 助手生成音频，可另行配置 ElevenLabs 官方托管 MCP 并完成 OAuth 登录授权。它不是永久免费服务，生成会消耗额度；使用前核对套餐、费用及商用许可。旧本地 MCP 已弃用。本目录不会自动连接账户或发起生成。",
+      "mcp": {
+        "documentation_url": "https://elevenlabs.io/mcp",
+        "setup_url": "https://elevenlabs.io/docs/eleven-agents/operate/hosted-mcp",
+        "server_url": "https://api.elevenlabs.io/v1/mcp",
+        "authentication": "OAuth",
+        "optional": true
+      },
+      "license_evidence": {
+        "url": "https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform",
+        "section": "Free-plan commercial license and publication attribution; paid plans and service-specific exceptions",
+        "checked": "2026-12-01"
+      }
+    },
+    {
       "id": "vinish-free-vfx",
       "name": "Vinish.Dev Free VFX",
       "publisher": "vinish.dev",

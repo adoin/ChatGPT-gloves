@@ -1,6 +1,6 @@
 {
   "name": "free-game-dev-assets",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Find free game assets and tools using a local catalog, then verify the creator's license for the intended use.",
   "author": { "name": "adoin", "url": "https://github.com/adoin" },
   "homepage": "https://github.com/adoin/ChatGPT-gloves/tree/main/plugins/free-game-dev-assets",

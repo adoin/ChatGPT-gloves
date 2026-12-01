@@ -11,3 +11,5 @@ The missing starter-stack index is read from `vendor/fgda/stacks/` at the pinned
 Directory entries and recorded license checks are preliminary data, not substitutes for the original creators' applicable terms. Individual assets and tools retain their own licenses.
 
 `data/additional-sources.json` contains locally written discovery metadata for Vinish.Dev. Its VFX and sound downloads are licensed by the creator under CC BY 4.0, with attribution and modification notices required. Original resource and license links plus verification dates are recorded per entry. No Vinish.Dev media files are bundled.
+
+The ElevenLabs entry is locally written discovery metadata for a third-party freemium audio-generation service. Free-plan output is non-commercial and published output requires attribution; paid and service-specific terms differ. Official pricing, publication rules and hosted MCP documentation are linked in the entry. No ElevenLabs code, media, credentials or MCP connection is bundled.

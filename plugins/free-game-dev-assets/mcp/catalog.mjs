@@ -33,7 +33,11 @@ export function sourceLinks(value) {
   if (!value || typeof value !== 'object') return value;
   const result = Object.fromEntries(Object.entries(value).map(([key, item]) => [key, sourceLinks(item)]));
   const source = additionalById.get(result.id);
-  return source ? { ...result, page: source.url, license_url: source.license_url, formats: source.formats } : result;
+  if (!source) return result;
+  return { ...result, page: source.url, license_url: source.license_url, formats: source.formats,
+    ...(source.usage_notes ? { usage_notes: source.usage_notes } : {}),
+    ...(source.pricing_url ? { pricing_url: source.pricing_url } : {}),
+    ...(source.mcp ? { mcp: source.mcp } : {}) };
 }
 // The release predates the stacks export. Keep its entry data unchanged and
 // supplement the missing index from pinned, unmodified upstream definitions.
