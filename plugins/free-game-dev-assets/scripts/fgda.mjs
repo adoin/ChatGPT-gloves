@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
-import { data } from '../mcp/catalog.mjs';
+import { data, sourceLinks } from '../mcp/catalog.mjs';
 import { searchAssets, getAsset, checkLicense, listStacks } from '../vendor/fgda/site/lib/catalog-query.mjs';
 
 try {
@@ -26,6 +26,6 @@ try {
       if (!result || command === 'check' && !result.ok) process.exitCode = 1;
     } else if (command === 'stacks' && !words.length) result = listStacks(data);
     else throw new Error('Unknown command. Use --help.');
-    console.log(JSON.stringify(result, null, values.json ? 2 : 0));
+    console.log(JSON.stringify(sourceLinks(result), null, values.json ? 2 : 0));
   }
 } catch (error) { console.error(error.message); process.exitCode = 2; }

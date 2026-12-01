@@ -26,6 +26,37 @@ const request = (id, method, params) => ({ jsonrpc: '2.0', id, method, params })
 const call = (id, name, args = {}) => request(id, 'tools/call', { name, arguments: args });
 const textResult = response => JSON.parse(response.result.content[0].text);
 
+test('Vinish VFX and sound libraries are searchable commercially but always require attribution', () => {
+  const replies = rpc([
+    call(1, 'search_assets', { query: 'vinish', category: 'shaders-vfx', commercial: true, format: 'png' }),
+    call(2, 'search_assets', { query: 'vinish', category: 'audio', commercial: true, format: 'wav' }),
+    call(3, 'search_assets', { query: 'vinish', no_attribution: true }),
+    call(4, 'check_license', { id: 'vinish-free-vfx', engine: 'godot' }),
+    call(5, 'check_license', { id: 'vinish-free-sound-effects', engine: 'unity' }),
+    call(6, 'get_asset', { id: 'vinish-free-sound-effects' }),
+    call(7, 'search_assets', { query: '免费特效' }),
+    call(8, 'search_assets', { query: '免费音效' }),
+  ]);
+  const vfx = textResult(replies[0]), sounds = textResult(replies[1]);
+  assert.deepEqual(vfx.map(x => x.id), ['vinish-free-vfx']);
+  assert.deepEqual(sounds.map(x => x.id), ['vinish-free-sound-effects']);
+  for (const entry of [...vfx, ...sounds]) {
+    assert.equal(entry.license, 'CC-BY-4.0'); assert.equal(entry.attribution_required, true);
+    assert.equal(entry.page, entry.url); assert.equal(entry.verified, '2026-12-01');
+    assert.equal(entry.license_url, 'https://creativecommons.org/licenses/by/4.0/');
+  }
+  assert.deepEqual(textResult(replies[2]), []);
+  for (const reply of replies.slice(3, 5)) {
+    const result = textResult(reply);
+    assert.equal(result.ok, true);
+    assert.ok(result.owes.some(item => /credit:.*vinish\.dev.*CC BY 4\.0/.test(item)));
+    assert.equal(result.asset.page, result.asset.url);
+  }
+  assert.equal(textResult(replies[5]).page, 'https://vinish.dev/free-sound-effects');
+  assert.ok(textResult(replies[6]).some(x => x.id === 'vinish-free-vfx'));
+  assert.ok(textResult(replies[7]).some(x => x.id === 'vinish-free-sound-effects'));
+});
+
 test('installed-style stdio handshake and real catalog queries run offline outside the plugin cwd', () => {
   const replies = rpc([
     request(1, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '1' } }),

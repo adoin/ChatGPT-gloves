@@ -27,9 +27,9 @@ Example requests:
 | `check_license` | Screen a recorded entry against commercial use and engine requirements |
 | `list_stacks` | List starter-stack names and links |
 
-Queries use only `data/catalog.json`, regardless of the working directory or `FGDA_DATA`. There is no automatic network fetch or update. No asset files are downloaded or installed. Search terms should follow the upstream catalog's vocabulary, usually English. `list_stacks` returns links, not downloaded asset bundles.
+Queries use only `data/catalog.json` and `data/additional-sources.json`, regardless of the working directory or `FGDA_DATA`. There is no automatic network fetch or update. No asset files are downloaded or installed. Search terms should follow the upstream catalog's vocabulary, usually English. `list_stacks` returns links, not downloaded asset bundles.
 
-The Release snapshot contains 420 entries but predates the stacks export. The missing stack index is supplemented from nine unmodified stack definitions at the pinned code revision, using upstream's parser. MCP and CLI share this loader. These newer stack pages may refer to entries not present in the older release; follow their source links rather than assuming every stack pick is searchable locally.
+The Release snapshot contains 420 entries; two locally maintained Vinish.Dev library entries bring the searchable total to 422. The Release predates the stacks export. The missing stack index is supplemented from nine unmodified stack definitions at the pinned code revision, using upstream's parser. MCP and CLI share this loader. These newer stack pages may refer to entries not present in the older release; follow their source links rather than assuming every stack pick is searchable locally.
 
 The snapshot is dated **v2026.11.01**, not a live index. A positive `check_license` result is preliminary screening, not approval for the latest download. In particular, commercial searches may return per-file terms (`commercial: "varies"`), and no-credit results may still require license/copyright notices. Follow `url` to the creator and check the specific free tier, asset version, engine restrictions, attribution and redistribution terms. The canonical skill explains how to handle missing license links and unknown/review-needed entries.
 
@@ -65,3 +65,14 @@ To intentionally update pins, review upstream changes, change the revisions/rele
 ## Licensing
 
 Local integration code is MIT; see `LICENSE`. The bundled upstream engine and catalog metadata are CC0; see `vendor/fgda/LICENSE` and `THIRD_PARTY_NOTICES.md`. These licenses do **not** apply to the assets linked by the catalog. Keep the original asset licenses and credits when incorporating selected files into a game.
+
+## Additional sources
+
+`data/additional-sources.json` is maintained separately from the pinned upstream snapshot, so synchronizing upstream files does not remove local additions. Both MCP and CLI load these entries.
+
+| Source | Category / formats | License | Source terms checked |
+| --- | --- | --- | --- |
+| [Vinish.Dev Free VFX](https://vinish.dev/free-vfx) | Visual effects / PNG alpha sprite sheets and JSON presets | CC BY 4.0; commercial use with attribution | 2026-12-01 |
+| [Vinish.Dev Free Sound Effects](https://vinish.dev/free-sound-effects) | Sound effects / WAV, OGG, MP3 | CC BY 4.0; commercial use with attribution | 2026-12-01 |
+
+These are library discovery links, not bundled downloads or an index of every individual effect. They remain excluded from no-attribution searches. Record the creator, original source URL, CC BY 4.0 license link and any modifications in the credits when incorporating selected files.

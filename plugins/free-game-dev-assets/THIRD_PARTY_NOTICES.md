@@ -9,3 +9,5 @@ The missing starter-stack index is read from `vendor/fgda/stacks/` at the pinned
 `skills/free-game-asset-sourcing/SKILL.md` and `references/catalog.md` are synchronized from the user's canonical standalone skill in adoin/my-skills. They remain byte-identical to the pinned source. Other private repository content is not bundled.
 
 Directory entries and recorded license checks are preliminary data, not substitutes for the original creators' applicable terms. Individual assets and tools retain their own licenses.
+
+`data/additional-sources.json` contains locally written discovery metadata for Vinish.Dev. Its VFX and sound downloads are licensed by the creator under CC BY 4.0, with attribution and modification notices required. Original resource and license links plus verification dates are recorded per entry. No Vinish.Dev media files are bundled.

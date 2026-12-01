@@ -18,6 +18,7 @@ function verify() {
       files: [
         ".mcp.json", "package.json", "mcp/server.mjs", "mcp/catalog.mjs", "scripts/fgda.mjs",
         "scripts/sync-upstream.mjs", "upstream-lock.json", "data/catalog.json",
+        "data/additional-sources.json",
         "vendor/fgda/site/cli/mcp.mjs", "vendor/fgda/site/lib/catalog-query.mjs",
         "vendor/fgda/LICENSE", "LICENSE", "THIRD_PARTY_NOTICES.md",
         "skills/free-game-asset-sourcing/SKILL.md",

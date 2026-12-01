@@ -1,0 +1,65 @@
+{
+  "verified": "2026-12-01",
+  "entries": [
+    {
+      "id": "vinish-free-vfx",
+      "name": "Vinish.Dev Free VFX",
+      "publisher": "vinish.dev",
+      "url": "https://vinish.dev/free-vfx",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "shaders-vfx",
+      "subcategories": ["sprite-sheets", "particles", "overlays"],
+      "license": "CC-BY-4.0",
+      "license_spdx": "CC-BY-4.0",
+      "licenseFamily": "cc-by",
+      "commercial": true,
+      "attribution_required": true,
+      "attribution_string": "VFX by vinish.dev (https://vinish.dev/free-vfx), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Indicate any modifications.",
+      "attributionClass": "required",
+      "licenseRank": 2,
+      "formats": ["PNG", "JSON"],
+      "tags": ["vfx", "visual-effects", "effects", "spritesheet", "alpha", "particles", "explosion", "fire", "smoke", "magic", "pixel-art", "特效", "免费特效", "粒子", "爆炸", "火焰"],
+      "added": "2026-12-01",
+      "verified": "2026-12-01",
+      "status": "active",
+      "path": "data/additional-sources.json#vinish-free-vfx",
+      "page": "https://vinish.dev/free-vfx",
+      "summary": "Free game VFX library with transparent PNG sprite sheets and JSON playback presets. Includes particle effects, magic, impacts and screen overlays in 512, 1024 and 2048 pixel sheets. Personal and commercial use requires attribution under CC BY 4.0; mark changes. 免费游戏特效、透明序列帧、粒子和屏幕叠加。",
+      "license_evidence": {
+        "url": "https://vinish.dev/free-vfx",
+        "section": "How to credit (CC BY 4.0)",
+        "checked": "2026-12-01"
+      }
+    },
+    {
+      "id": "vinish-free-sound-effects",
+      "name": "Vinish.Dev Free Sound Effects",
+      "publisher": "vinish.dev",
+      "url": "https://vinish.dev/free-sound-effects",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "audio",
+      "subcategories": ["sound-effects", "ambience", "loops"],
+      "license": "CC-BY-4.0",
+      "license_spdx": "CC-BY-4.0",
+      "licenseFamily": "cc-by",
+      "commercial": true,
+      "attribution_required": true,
+      "attribution_string": "Sound effects by vinish.dev (https://vinish.dev/free-sound-effects), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Indicate any modifications.",
+      "attributionClass": "required",
+      "licenseRank": 2,
+      "formats": ["WAV", "OGG", "MP3"],
+      "tags": ["sound-effects", "sfx", "audio", "ui", "clicks", "footsteps", "weapons", "explosions", "ambience", "loops", "音效", "免费音效", "声音", "脚步", "环境音"],
+      "added": "2026-12-01",
+      "verified": "2026-12-01",
+      "status": "active",
+      "path": "data/additional-sources.json#vinish-free-sound-effects",
+      "page": "https://vinish.dev/free-sound-effects",
+      "summary": "Free game sound library covering interface feedback, footsteps, combat, inventory and looping ambience. Offers WAV, OGG and MP3 downloads. Personal and commercial use requires attribution under CC BY 4.0; mark changes. 免费游戏音效、界面反馈、脚步、战斗和循环环境音。",
+      "license_evidence": {
+        "url": "https://vinish.dev/free-sound-effects",
+        "section": "How to credit (CC BY 4.0)",
+        "checked": "2026-12-01"
+      }
+    }
+  ]
+}
