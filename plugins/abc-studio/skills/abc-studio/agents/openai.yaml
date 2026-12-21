@@ -1,0 +1,7 @@
+interface:
+  display_name: "ABC Studio"
+  short_description: "组建 A 主程、B 视觉审核和 C 专职生图三个对话"
+  default_prompt: "使用 $abc-studio 在当前项目创建或恢复 A、B、C 三对话，允许三者按分工互发任务和回执，让我选择 ChatGPT 或 Gemini，在 C 中打开选定网站，逐图新建、下载验证、归档或结束临时会话并关闭。"
+
+policy:
+  allow_implicit_invocation: false

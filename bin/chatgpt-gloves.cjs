@@ -14,6 +14,14 @@ function verify() {
   const marketplace = readJson(marketplacePath);
   const pluginRequirements = [
     {
+      name: "abc-studio",
+      files: [
+        "README.md", "skills/abc-studio/SKILL.md",
+        "skills/abc-studio/agents/openai.yaml",
+        "skills/abc-studio/launch.js"
+      ]
+    },
+    {
       name: "free-game-dev-assets",
       files: [
         ".mcp.json", "package.json", "mcp/server.mjs", "mcp/catalog.mjs", "scripts/fgda.mjs",
