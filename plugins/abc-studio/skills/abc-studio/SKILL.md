@@ -11,7 +11,7 @@ description: 用户明确要求启动或恢复 ABC 三对话协作时，给同�
 2. 每次新启动询问「这组 C 用哪个网站生图？」提供 **ChatGPT** 与 **Gemini（最新可用生图模型）**。用户本次已选则直接采用。等待选择，不能用默认值代选。决定后整个批次固定。重连使用原选择，用户要换渠道由 B 结束在途单后单独新建批次。
 3. 用 codex_app 的 list_projects 按当前目录精确匹配本机项目，或使用用户明确指定的目标项目。用 list_threads 查该项目（history、local），按批次标识和完整标题核对同组线程。默认批次 main；明确要求另开一组时用新的短英文数字标识。已有完整团队直接返回入口，不重复派单；已有部分团队按下文恢复。找不到原 B 时不要把旧 C 绑定到另一个人。
 4. 读同目录 [launch.js](launch.js)。这是 Codex 工具编排函数，无需 npm 安装。将可信插件内该函数声明直接放进一次 functions.exec 调用，末尾加 `text(await launchABC(tools, config))`。config 使用下列纯数据结构。不要在系统 Node 中模拟宿主，不把用户文字拼成可执行代码。若宿主没有 functions.exec，依次使用原生 codex_app 工具传递相同参数和角色全文。缺少建组工具时明确报告，不假造对话或降级为临时子代理。
-   
+
    ```json
    {"projectId":"来自列表的ID","provider":"chatgpt","batch":"main","brief":"用户明确交办的任务摘要","resume":{}}
    ```

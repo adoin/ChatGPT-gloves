@@ -14,6 +14,6 @@
 
 需要支持 codex_app 跨对话工具、内置浏览器和 Astra 的本地 Codex Desktop。隐藏对话的开页请求可能排队，点开 C 即可触发，登录由本人完成。C 的分流由角色指令和派单来源核验实现，不是客户端硬权限。
 
-发布到本仓库的 GitHub 插件市场后，刷新 chatgpt-gloves 并安装 `abc-studio@chatgpt-gloves`。不需 npm 服务或 API 密钥。
+日常安装使用本仓库的 GitHub 市场 `chatgpt-gloves`，安装标识为 `abc-studio@chatgpt-gloves`。不需要另行注册工作区路径作为市场；后续 ABC 版本随同一个 Gloves 市场更新发布。不需 npm 服务或 API 密钥。
 
 [启动流程](skills/abc-studio/SKILL.md) · [编排代码](skills/abc-studio/launch.js)
