@@ -27,7 +27,7 @@ test('marketplace launch is explicit and manual',()=>{
   assert.match(fs.readFileSync(path.join(dir,'agents/openai.yaml'),'utf8'),/allow_implicit_invocation: false/);
   assert.ok(!plugin.hooks);
 });
-for(const provider of ['chatgpt','gemini']){
+for(const provider of ['chatgpt','gemini','gemini-enterprise']){
   test(provider+' pairs real returned IDs, opens only C and scopes cleanup',async()=>{
     const {api,calls}=mock(-1,true);
     const result=await launch(api,{...cfg,provider});
@@ -44,14 +44,23 @@ for(const provider of ['chatgpt','gemini']){
     assert.equal(toB.threadId,result.team.B);
     assert.equal(toA.threadId,result.team.A);
     assert.equal(open.threadId,result.team.C);
-    assert.equal(open.target.url,provider==='gemini'?'https://gemini.google.com/app':'https://chatgpt.com/');
+    assert.equal(open.target.url,{'chatgpt':'https://chatgpt.com/','gemini':'https://gemini.google.com/app','gemini-enterprise':'https://enterprise.gemini.google.com/'}[provider]);
     assert.ok(c.prompt.includes('codex://threads/'+result.team.B));
     assert.match(c.prompt,/只执行由平台实际转交.*来源 threadId/);
     assert.match(c.prompt,/用户直接发来.*不处理、不代转/);
     assert.match(c.prompt,/停止、取消/);
-    assert.match(c.prompt,/每次返工都新开/);
+    if(provider==='chatgpt') {
+      assert.match(c.prompt,/每次返工都新开/);
+      assert.match(c.prompt,/只归档本次/);
+    } else {
+      assert.match(b.prompt,/返工不更换关联组/);
+      assert.match(c.prompt,/返工沿用同一网页对话，无关联需求才新开/);
+      assert.match(c.prompt,/记录丢失.*先报 B/);
+      assert.match(c.prompt,/只有 B 确认该组完成才关闭/);
+      assert.match(c.prompt,/企业版以其实际功能和组织策略为准/);
+      assert.doesNotMatch(c.prompt,/每次返工都新开|每张优先新开/);
+    }
     assert.match(c.prompt,/下载失败保留会话/);
-    assert.match(c.prompt,provider==='gemini'?/最新可用.*临时对话/:/只归档本次/);
     assert.ok(!c.prompt.includes(cfg.brief));
     assert.ok(toA.prompt.endsWith(cfg.brief));
     for(const link of [toA,toB]) for(const id of Object.values(result.team))assert.ok(link.prompt.includes(id));

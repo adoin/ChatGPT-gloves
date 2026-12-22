@@ -4,7 +4,7 @@ Reusable Codex plugins and skills.
 
 ## ABC Studio
 
-[ABC Studio](plugins/abc-studio/README.md) starts a linked trio of project threads with `$abc-studio`. Choose ChatGPT or Gemini for isolated image generation. A handles implementation, B reviews the art and routes changes, and C processes B's verified requests in the in-app browser.
+[ABC Studio](plugins/abc-studio/README.md) starts a linked trio of project threads with `$abc-studio`. Choose ChatGPT, Gemini or Gemini Enterprise for image generation. Gemini keeps related requests and revisions in one web conversation and starts a new one for unrelated work. A handles implementation, B reviews the art and routes changes, and C processes B's verified requests in the in-app browser.
 
 ## Free Game Dev Assets
 

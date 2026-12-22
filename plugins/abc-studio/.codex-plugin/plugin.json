@@ -1,6 +1,6 @@
 {
   "name": "abc-studio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Launch a project team for implementation, visual review and isolated image generation in Codex Desktop.",
   "author": {
     "name": "adoin"
@@ -17,11 +17,11 @@
   "interface": {
     "displayName": "ABC Studio",
     "shortDescription": "一键组建主程、视觉审核与独立生图三个对话。",
-    "longDescription": "选择 ChatGPT 或 Gemini，在当前项目创建并配对 A、B、C，尝试在 C 中打开生图网页。B 审图并管理修改，C 每张原图使用独立网页会话。",
+    "longDescription": "选择 ChatGPT、Gemini 或 Gemini 企业版，创建并配对 A、B、C。B 审图并管理修改；Gemini 关联需求和返工沿用同一网页对话，无关联需求再新开。",
     "developerName": "adoin",
     "category": "Productivity",
     "defaultPrompt": [
-      "使用 $abc-studio 在当前项目创建或恢复 A、B、C 三对话，允许三者按分工互发任务和回执。先让我选择 ChatGPT 或 Gemini，在 C 中自动打开选定网站，每张图新开会话，核实下载后归档或结束临时会话并关闭。"
+      "使用 $abc-studio 在当前项目创建或恢复 A、B、C 三对话，允许三者按分工互发任务和回执。先让我选择 ChatGPT、Gemini 或 Gemini 企业版，在 C 中打开选定网站。ChatGPT 逐图新开；Gemini 关联需求沿用同一网页对话，无关联需求新开，下载验证并在完成后收尾。"
     ],
     "brandColor": "#18645C"
   }
