@@ -1,6 +1,6 @@
 {
   "name": "abc-studio",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Launch a project team for implementation, visual review and isolated image generation in Codex Desktop.",
   "author": {
     "name": "adoin"
@@ -17,11 +17,11 @@
   "interface": {
     "displayName": "ABC Studio",
     "shortDescription": "一键组建主程、视觉审核与独立生图三个对话。",
-    "longDescription": "选择 ChatGPT、Gemini 或 Gemini 企业版，创建并配对 A、B、C。B 汇总独立 Astra 的审图结论并管理修改；Gemini 关联需求和返工沿用同一网页对话，无关联需求再新开。",
+    "longDescription": "选择 ChatGPT、Gemini 或 Gemini 企业版，创建并配对 A、B、C。B 指挥和验收，A 负责工程，C 专职生图；Gemini 关联需求和返工沿用同一网页对话，无关联需求再新开。",
     "developerName": "adoin",
     "category": "Productivity",
     "defaultPrompt": [
-      "使用 $abc-studio 在当前项目创建或恢复 A、B、C 三对话，允许三者按分工互发任务和回执，并由 B 每轮派一个独立 Astra 子代理直接查看本轮本地原图，只回文字。先让我选择 ChatGPT、Gemini 或 Gemini 企业版，在 C 中打开选定网站。ChatGPT 逐图新开；Gemini 关联需求沿用同一网页对话，无关联需求新开，下载验证并在完成后收尾。"
+      "使用 $abc-studio 在当前项目创建或恢复 A、B、C 三对话，由 B 统筹派单与验收，A 负责工程实现，C 专职生图。允许三者互发任务和回执，B 每轮派一个独立 Astra 子代理直接查看本轮本地原图，只回文字。先让我选择 ChatGPT、Gemini 或 Gemini 企业版，在 C 中打开选定网站。ChatGPT 逐图新开；Gemini 关联需求沿用同一网页对话，无关联需求新开，下载验证并在完成后收尾。"
     ],
     "brandColor": "#18645C"
   }

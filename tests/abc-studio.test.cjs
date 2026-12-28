@@ -34,7 +34,7 @@ for(const provider of ['chatgpt','gemini','gemini-enterprise']){
     assert.equal(result.step,'paired');
     assert.equal(result.opened,'queued');
     assert.equal(calls.length,6);
-    const [b,a,c,open,toB,toA]=calls;
+    const [b,a,c,open,toA,toB]=calls;
     for(const create of [b,a,c]){
       assert.equal(create.target.projectId,cfg.projectId);
       assert.equal(create.target.environment.type,'local');
@@ -62,7 +62,9 @@ for(const provider of ['chatgpt','gemini','gemini-enterprise']){
     }
     assert.match(c.prompt,/下载失败保留会话/);
     assert.ok(!c.prompt.includes(cfg.brief));
-    assert.ok(toA.prompt.endsWith(cfg.brief));
+    assert.ok(!toA.prompt.includes(cfg.brief));
+    assert.ok(toB.prompt.endsWith(cfg.brief));
+    assert.ok(toB.prompt.includes('threadId='+result.team.A));
     for(const link of [toA,toB]) for(const id of Object.values(result.team))assert.ok(link.prompt.includes(id));
   });
 }
@@ -103,6 +105,14 @@ test('open failure does not recreate C or discard pairing',async()=>{
   assert.equal(result.opened,'check C');
   assert.equal(result.step,'paired');
   assert.equal(calls.length,6);
+  assert.ok(calls[5].prompt.endsWith(cfg.brief));
+});
+test('failed A pairing withholds the project brief from B',async()=>{
+  const {api,calls}=mock(5);
+  const result=await launch(api,cfg);
+  assert.equal(result.step,'link A');
+  assert.ok(result.error);
+  assert.ok(calls.every(c=>!c.prompt?.includes(cfg.brief)));
 });
 test('reject cross-project resume and orphaned C',async()=>{
   const {api,calls}=mock();
@@ -126,4 +136,10 @@ test('a verified complete team resumes without any new tabs, messages or threads
   const switched=await launch(again.api,{...cfg,resume,provider:'gemini'});
   assert.match(switched.error,/Mismatched/);
   assert.equal(again.calls.length,0);
+  const migration=mock();
+  const updated=await launch(migration.api,{...cfg,resume:{...resume,updateRoles:['A','B']}});
+  assert.equal(updated.step,'paired');
+  assert.deepEqual(migration.calls.map(c=>c.threadId),[done.team.A,done.team.B]);
+  assert.ok(migration.calls.every(c=>!c.prompt.includes(cfg.brief)));
+  assert.equal(migration.calls[1].model,'gpt-6.3-astra');
 });
