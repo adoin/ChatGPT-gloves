@@ -1,7 +1,7 @@
 interface:
   display_name: "ABC Studio"
   short_description: "组建 A 主程、B 视觉审核和 C 专职生图三个对话"
-  default_prompt: "使用 $abc-studio 在当前项目创建或恢复 A、B、C 三对话，由 B 统筹派单与验收，A 负责工程实现，C 专职生图。允许三者互发任务和回执，B 每轮派一个独立 Astra 子代理直接查看本轮本地原图，只回文字。先让我选择 ChatGPT、Gemini 或 Gemini 企业版，在 C 中打开选定网站。ChatGPT 逐图新开；Gemini 关联需求沿用同一网页对话，无关联需求新开，下载验证并在完成后收尾。"
+  default_prompt: "使用 $abc-studio 在当前项目创建或恢复 A、B、C 三对话，由 B 统筹派单与验收，A 负责工程实现，C 专职生图。允许三者互发任务和回执，B 每轮派一个独立 Astra 子代理直接查看本轮本地原图，只回文字。恢复时沿用原渠道，新建时若未指定，只问我选 ChatGPT、Gemini 还是 Gemini 企业版，然后在 C 中打开选定网站。ChatGPT 逐图新开；Gemini 关联需求沿用同一网页对话，无关联需求新开，下载验证并在完成后收尾。"
 
 policy:
   allow_implicit_invocation: false
