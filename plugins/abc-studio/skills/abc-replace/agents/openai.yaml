@@ -1,0 +1,7 @@
+interface:
+  display_name: "ABC 角色接班"
+  short_description: "让当前对话接替同项目的 A、B 或 C，恢复配对并接续未完任务"
+  default_prompt: "使用 $abc-replace 让当前对话接替我指定的角色，通知另外两位队友更新配对，并接续未完任务。"
+
+policy:
+  allow_implicit_invocation: true

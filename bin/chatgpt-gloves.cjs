@@ -18,7 +18,10 @@ function verify() {
       files: [
         "README.md", "skills/abc-studio/SKILL.md",
         "skills/abc-studio/agents/openai.yaml",
-        "skills/abc-studio/launch.js"
+        "skills/abc-studio/launch.js",
+        "skills/abc-replace/SKILL.md",
+        "skills/abc-replace/agents/openai.yaml",
+        "skills/abc-replace/replace.js"
       ]
     },
     {

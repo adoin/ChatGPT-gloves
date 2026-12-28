@@ -35,6 +35,9 @@ for(const provider of ['chatgpt','gemini','gemini-enterprise']){
     assert.equal(result.opened,'queued');
     assert.equal(calls.length,6);
     const [b,a,c,open,toA,toB]=calls;
+    assert.equal(a.title,'A 主程');
+    assert.equal(b.title,'B 视觉中台');
+    assert.equal(c.title,'C 生图 · '+({chatgpt:'ChatGPT',gemini:'Gemini','gemini-enterprise':'Gemini 企业版'})[provider]);
     for(const create of [b,a,c]){
       assert.equal(create.target.projectId,cfg.projectId);
       assert.equal(create.target.environment.type,'local');
@@ -68,6 +71,21 @@ for(const provider of ['chatgpt','gemini','gemini-enterprise']){
     for(const link of [toA,toB]) for(const id of Object.values(result.team))assert.ok(link.prompt.includes(id));
   });
 }
+test('custom batch suffixes and legacy titles resume only within their original batch',async()=>{
+  const first=mock();
+  const result=await launch(first.api,{...cfg,batch:'team2'});
+  assert.equal(first.calls[0].title,'B 视觉中台 · team2');
+  const resume={opened:true,linked:result.linked};
+  for(const [i,role] of ['B','A','C'].entries()){
+    const {title,model}=first.calls[i];
+    resume[role]={id:result.team[role],model,hostId:'local',projectId:cfg.projectId,
+      title:role==='A'?title:'ABC · team2 · '+title.replace(/ · team2$/,'')};
+  }
+  const again=mock();
+  assert.equal((await launch(again.api,{...cfg,batch:'team2',resume})).step,'paired');
+  assert.match((await launch(again.api,{...cfg,resume})).error,/Mismatched/);
+  assert.equal(again.calls.length,0);
+});
 test('invalid channel makes zero calls',async()=>{
   const {api,calls}=mock();
   await assert.rejects(launch(api,{...cfg,provider:'auto'}));
