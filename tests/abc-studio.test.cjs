@@ -71,6 +71,20 @@ test('invalid channel makes zero calls',async()=>{
   await assert.rejects(launch(api,{...cfg,provider:'auto'}));
   assert.equal(calls.length,0);
 });
+test('a creation response from another project stops pairing before any handoff',async()=>{
+  const {api,calls}=mock();
+  const create=api.mcp__codex_app__create_thread;
+  api.mcp__codex_app__create_thread=async args=>{
+    const result=await create(args);
+    if(calls.length===3) return {structuredContent:{threadId:'foreign-c',projectId:'other'}};
+    return result;
+  };
+  const result=await launch(api,cfg);
+  assert.equal(result.step,'create C');
+  assert.ok(result.error);
+  assert.equal(result.team.C,undefined);
+  assert.deepEqual(calls.map(c=>c.name),Array(3).fill('create_thread'));
+});
 test('partial failure keeps IDs, resumes only missing roles',async()=>{
   const first=mock(3);
   const result=await launch(first.api,cfg);
