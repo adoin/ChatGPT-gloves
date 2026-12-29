@@ -86,6 +86,16 @@ test('custom batch suffixes and legacy titles resume only within their original 
   assert.match((await launch(again.api,{...cfg,resume})).error,/Mismatched/);
   assert.equal(again.calls.length,0);
 });
+test('embedded media is rejected before any thread is created; local paths are delivered',async()=>{
+  const {api,calls}=mock();
+  for(const brief of ['data:image/png;base64,AA==','![frame](D:/game/frame.png)','<img src="frame.png">']){
+    await assert.rejects(launch(api,{...cfg,brief}),/text-only/);
+  }
+  assert.equal(calls.length,0);
+  const brief='检查 E01 D:/game/frame.png';
+  await launch(api,{...cfg,brief});
+  assert.ok(calls.at(-1).prompt.endsWith(brief));
+});
 test('invalid channel makes zero calls',async()=>{
   const {api,calls}=mock();
   await assert.rejects(launch(api,{...cfg,provider:'auto'}));
@@ -160,4 +170,11 @@ test('a verified complete team resumes without any new tabs, messages or threads
   assert.deepEqual(migration.calls.map(c=>c.threadId),[done.team.A,done.team.B]);
   assert.ok(migration.calls.every(c=>!c.prompt.includes(cfg.brief)));
   assert.equal(migration.calls[1].model,'gpt-6.3-astra');
+  // Updates must carry the complete current review rules even if creation was on an older version.
+  for(const [index,creation] of [[0,first.calls[1]],[1,first.calls[0]]]){
+    const policy=creation.prompt.slice(creation.prompt.indexOf('长期对话只收文字'));
+    assert.ok(policy.includes('fork_turns="none"'));
+    assert.ok(migration.calls[index].prompt.includes(policy));
+    assert.ok(!first.calls[2].prompt.includes(policy));
+  }
 });
